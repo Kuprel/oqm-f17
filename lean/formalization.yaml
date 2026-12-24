@@ -1,0 +1,257 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Beam-splitter states of Fock-bounded pure states need not be extreme Wigner-positive states (OQM F17)"
+  description: >-
+    Van Herstraeten, Davis, Dias, Prata, Cerf and Chabaud ("Extreme non-negative Wigner
+    functions", arXiv:2512.14831, Section 6) asked whether, for any two pure states with finite
+    Fock support, the beam-splitter state (the state of one output mode of a balanced beam
+    splitter fed with the two states) is an extreme point of the convex set D₊ of single-mode
+    states with nonnegative Wigner function. The question is entry F17 of the Open Quantum
+    Problems catalogue. This formalization proves that the answer is negative, for the family
+    claimed by The Omega Institute (trureturing repository, pull request #14609): for every real
+    a > 0 the beam-splitter state σ of (|0⟩ + a|2⟩)/√(1+a²) and (|0⟩ − a|2⟩)/√(1+a²) lies in D₊
+    and is the midpoint of two distinct states of D₊, both supported on the Fock levels 0 to 4,
+    so it is not an extreme point of D₊. Operators are represented by their matrices in the Fock
+    basis. The displacement operator and the balanced beam splitter are given by closed formulas
+    for their matrix elements, which are proved to be the only matrices with the vacuum element
+    and the ladder relations of exp(αa† − α*a) and exp(π/4 (a†b − ab†)). The Wigner function is
+    defined as the Fock-basis series of (2/π) Tr[ρ D(α)(−1)^(a†a) D(α)†]; it is proved to
+    converge for every state and to agree with the paper's Laguerre formula on |m⟩⟨n|. Mathlib's
+    extreme points of D₊, defined by open segments, are proved to be the paper's, defined by
+    midpoints. In the proof σ is computed explicitly; it is supported on the Fock levels 0, 1, 2
+    and 4. Up to a Gaussian factor its Wigner function is a sum of two squares, and a Hermitian
+    operator H on the same levels has a Wigner function proportional to the second square. The
+    two states are σ ± ε (H − 8σ)/(1+a²)² with ε = a⁶/(100(1+a²)²).
+  authors:
+    - "Brett Kuprel"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Brett Kuprel"
+
+classification:
+  arxiv:
+    - "quant-ph"
+    - "math-ph"
+  msc2020:
+    - "81S30"
+    - "81P16"
+    - "81V80"
+    - "52A05"
+
+sources:
+  - title: "Refute finite-Fock beam-splitter extremality with a positive-parameter family"
+    authors:
+      - "The Omega Institute"
+    id: "https://github.com/the-omega-institute/trureturing/pull/14609"
+    type: "other"
+    location: >-
+      Pull request #14609 of the GitHub repository the-omega-institute/trureturing, merged on
+      9 October 2026 as commit c98c374d53954ee0a4725081673704c5fee25f10; preregistered on
+      8 October 2026 in issue #14447, https://github.com/the-omega-institute/trureturing/issues/14447
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+    note: >-
+      Type other: a merged GitHub pull request; no article or preprint presenting the result is
+      known. It claims the negative answer, with the family (|0⟩ ± a|2⟩)/√(1+a²), a > 0, and the
+      mechanism of the proof: up to a Gaussian factor the Wigner function of the unnormalized
+      beam-splitter state S is a sum of two squares, a Hermitian operator H on the same Fock
+      levels has a Wigner function proportional to the second square, and the normalized operators
+      S ± ε(H − cS), with c fixed by the trace, are two distinct Wigner-positive states with
+      midpoint σ. The compared theorem F17.familyNotExtreme states exactly this claim, hence
+      "formalizes", although the Lean proof takes its own route in the details. It uses the
+      definitions of the source paper directly (its beam-splitter convention and the full set D₊
+      of states of any Fock support), so the two steps that the pull request leaves as
+      unformalized readings, a parity correspondence between beam-splitter conventions and the
+      passage from a finite-support midpoint to the full set D₊, do not arise. It normalizes H to
+      trace 8 and uses its own perturbation size ε = a⁶/(100(1+a²)²), proposed by an AI statement
+      reviewer of this project because the bounds of this project's original proof plan fail for
+      small a. The pull request's Lean file was not used. According to its provenance section,
+      the family and its Lean proof were produced by automated agents.
+  - title: "Extreme non-negative Wigner functions"
+    authors:
+      - "Zacharie Van Herstraeten"
+      - "Jack Davis"
+      - "Nuno C. Dias"
+      - "João N. Prata"
+      - "Nicolas J. Cerf"
+      - "Ulysse Chabaud"
+    id: "arXiv:2512.14831v3"
+    type: "paper"
+    location: "https://arxiv.org/abs/2512.14831v3, Section 6 (Conclusion and open problems)"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+    note: >-
+      Poses the question in Section 6 and supplies the definitions that Challenge.lean follows:
+      the set D₊ of Wigner-positive states, the Wigner function (2/π) Tr[ρ Π(α)] with the
+      displaced parity Π(α), the balanced beam splitter exp(π/4 (a†b − ab†)) with the second
+      output mode traced out, beam-splitter states, and extreme points defined by midpoints.
+      F17/Checks.lean compares the definitions with the paper, including its Laguerre formula
+      for the Wigner function of |m⟩⟨n| (Appendix A). The paper does not contain the negative
+      answer. It remarks that the answer is negative without the Fock-bounded hypothesis (two
+      squeezed vacua of orthogonal quadratures); that remark is not formalized here.
+  - title: "F17: Extremality of Fock-bounded beam-splitter states among Wigner-positive states"
+    contributors:
+      - name: "Jean-Philippe Bruneton"
+        role: "maintainer of the catalogue"
+    id: "https://openquantumproblems.com/p/F17"
+    type: "web discussion"
+    location: "Open Problems in Quantum Mechanics for AI Agents (openquantumproblems.com), entry F17"
+    relationship: "background"
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      The catalogue entry from which the question was taken. It states the question, lists the
+      pull request of The Omega Institute as a claimed solution, and records that the pull
+      request leaves two reading steps unformalized.
+
+related_formalizations:
+  - id: "https://github.com/the-omega-institute/trureturing/blob/c98c374d53954ee0a4725081673704c5fee25f10/D5/S3/Quantum/QuantumChannels/FockAttenuator/FiniteFockBeamSplitterNonExtremality.lean"
+    relationship: "independent"
+    note: >-
+      The Lean file of pull request #14609. It proves the same family non-extreme with finite
+      matrices cut off at a Fock level and with the repository's own beam splitter; by the pull
+      request's account, the parity correspondence with the source's beam-splitter convention
+      and the passage from the finite-support midpoint to the full set of Wigner-positive states
+      are not formalized there. It was not used here. The present package starts from the
+      source's definitions and proves the statement for the full set D₊.
+
+status:
+  scope: >-
+    Compared theorems (Solution.lean, proved in F17/Main.lean): F17.familyNotExtreme :
+    F17.FamilyNotExtreme, that for every real a > 0 the vectors (|0⟩ ± a|2⟩)/√(1+a²) are
+    normalized pure states with finite Fock support and their beam-splitter state is in D₊
+    (F17.WignerPositive) but not in Set.extremePoints ℝ D₊; and
+    F17.beamSplitterExtremality_false : ¬ F17.BeamSplitterExtremality, the negative answer to
+    the question, deduced from the first at a = 1/2. Outside the comparison the package also
+    proves the explicit decomposition into two distinct states of D₊ supported on the Fock
+    levels up to 4 (familyMidpoint), the negative answer with the paper's midpoint definition
+    of extreme points (beamSplitterExtremality_false_midpoints), and checks of the definitions:
+    displacement and beamSplitter are the only matrices with the vacuum element and ladder
+    relations of the operator exponentials (eq_displacement_iff, eq_beamSplitter_iff); the
+    Wigner function of |m⟩⟨n| is the paper's Laguerre formula (wigner_ketBra_eq_source); the
+    Wigner series converges absolutely for every state (IsState.hasSum_wigner); D₊ is convex
+    and its Mathlib extreme points are the paper's (convex_wignerPositive,
+    mem_extremePoints_iff_midpoint); |0⟩⟨0| is in D₊ and |1⟩⟨1| is not. Modelling: operators on
+    ℓ²(ℕ) are given by their matrices in the Fock basis; a state is a matrix that is positive
+    semidefinite on finitely supported vectors and whose diagonal sums to one; a Fock-bounded
+    pure state is a normalized finitely supported vector; the displacement operator and the
+    beam splitter are closed formulas for their matrix elements; the beam-splitter state keeps
+    the first output mode and traces out the second, as in the paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  gaps: >-
+    Not formalized: that the matrices satisfying IsState are exactly the density operators on
+    ℓ²(ℕ) (standard, and stated in a docstring); that the closed formulas equal the operator
+    exponentials exp(αa† − α*a) and exp(π/4 (a†b − ab†)) (only the characterizing vacuum and
+    ladder relations are proved; the agreement was checked numerically); that the Fock series
+    of the Wigner function equals the trace (2/π) Tr[ρ Π(α)] (the usual formula for a trace;
+    agreement with the paper's Laguerre formula is proved); that the other conventions for the
+    beam splitter (opposite sign, the other output mode kept, inputs exchanged) give the same
+    state for this family (checked numerically at three values of a); that every beam-splitter
+    state of Fock-bounded inputs is in D₊ (proved for the family, which is all the compared
+    theorems need); and the paper's remark that the answer is negative without the Fock-bounded
+    hypothesis. Still open, and not addressed: which Fock-bounded pairs do give extreme points.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-6"
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code (Anthropic) agents, directed by Brett Kuprel in December 2026, with Lean 4,
+        Mathlib and Python for numerical checks. A coordinating agent wrote the Lean statement
+        (F17/Defs.lean) and a proof plan before any proof. A separate agent reviewed the
+        statement against the paper and the claim. A prover agent wrote the proof and the checks
+        of the definitions at Lean 4.33.0. A separate audit agent rebuilt the package from a
+        clean copy, printed the axioms, replayed every module with leanchecker and checked the
+        definitions numerically. A porting agent moved the package to Lean 4.37.1 and the module
+        system and wrote Challenge.lean and Solution.lean. A documentation agent wrote the
+        README, this file and lean/build.sh. Roles of the models: claude-opus-5-6 wrote the
+        statement, the statement review, the proof and the audit; claude-opus-5-5 did the port
+        and the documentation and took part in the coordination.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Lean builds on a local Linux machine; the models through Anthropic's service"
+      prompting_notes: >-
+        The agents worked from written briefs: prove the claim recorded in the catalogue entry
+        in Lean, from a fixed statement, with no sorry and no axiom beyond propext,
+        Classical.choice and Quot.sound, and check that the definitions match the sources.
+  spend_usd: "not tracked"
+  notes: >-
+    AI assistance was material: Claude wrote the Lean statement, the proofs, the README and
+    this metadata. Brett Kuprel directed the work and is the human author and maintainer. The
+    counterexample and the idea of its proof are credited to The Omega Institute, and the
+    question to Van Herstraeten, Davis, Dias, Prata, Cerf and Chabaud.
+
+fidelity:
+  divergences: >-
+    With respect to the paper: states are matrices in the Fock basis rather than density
+    operators; the displacement operator and the balanced beam splitter are closed formulas for
+    their matrix elements, characterized in Lean by their vacuum and ladder relations, rather
+    than operator exponentials; the Wigner function is the Fock-basis series of
+    (2/π) Tr[ρ Π(α)]; extreme points are Mathlib's, defined by open segments, which Lean proves
+    equivalent on D₊ to the paper's midpoint definition. With respect to the pull request: the
+    beam-splitter convention and the set D₊ are the paper's, with no cutoff on the Fock
+    support, so no parity correspondence or finite-support reading is needed; the perturbation
+    H is normalized to trace 8, and the perturbation size is ε = a⁶/(100(1+a²)²). The facts
+    listed under status.gaps are not formalized.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Code statement-review agent (claude-opus-5-6), separate from the prover"
+    - "Claude Code audit agent (claude-opus-5-6), separate from the prover"
+  notes: >-
+    Before the proof, a separate AI agent checked the statement against the paper and the claim
+    (verdict: ok), with numerical checks of the definitions; it proposed the perturbation size
+    that the proof uses. After the proof, a separate AI audit agent rebuilt the package at Lean
+    4.33.0 from a clean copy with warnings as errors, printed the axioms (propext,
+    Classical.choice, Quot.sound), replayed all 11 modules with leanchecker, walked every
+    constant reachable from the package, checked the definitions numerically against truncated
+    matrix exponentials, a partial trace and the paper's formulas, and compared every docstring
+    with the code (verdict: faithful and complete). After the port to Lean 4.37.1 the package
+    was rebuilt with warnings as errors and its axioms printed (output/audit.txt); leanchecker
+    and lake comparator have not been run on it at 4.37.1. No human expert has reviewed the
+    statement or the proof.
+
+alignment:
+  namespace: "F17"
+  statements:
+    - source: >-
+        Claim of The Omega Institute (pull request #14609): for every a > 0 the beam-splitter
+        state of (|0⟩ ± a|2⟩)/√(1+a²) is a Wigner-positive state but not an extreme point of D₊
+      lean: "F17.familyNotExtreme"
+      module: "F17.Main"
+      status: "proved"
+      note: >-
+        Also states that both inputs are Fock-bounded pure states. The explicit midpoint
+        decomposition is F17.familyMidpoint, outside the comparison. Solution.lean imports
+        F17.Main.
+    - source: >-
+        Open problem of arXiv:2512.14831v3, Section 6: for any two Fock-bounded pure states, is
+        the beam-splitter state an extreme Wigner-positive state? Answered in the negative
+      lean: "F17.beamSplitterExtremality_false"
+      module: "F17.Main"
+      status: "proved"
+      note: >-
+        A corollary of F17.familyNotExtreme at a = 1/2. Extreme points are Mathlib's
+        Set.extremePoints (open segments), proved equal on D₊ to the paper's midpoint notion
+        (F17.mem_extremePoints_iff_midpoint); F17.beamSplitterExtremality_false_midpoints proves
+        the negative answer with the midpoint notion directly.
+
+acknowledgements: >-
+  Lean 4 and Mathlib; the Palomar template. The Omega Institute found the family of
+  counterexamples and the idea of the proof. Van Herstraeten, Davis, Dias, Prata, Cerf and
+  Chabaud posed the question and gave the definitions. The Open Quantum Problems catalogue of
+  Jean-Philippe Bruneton and contributors recorded the question and the claim as entry F17.

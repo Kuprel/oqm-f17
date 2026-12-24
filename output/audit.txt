@@ -1,0 +1,50 @@
+# Checks of this repository at Lean 4.37.1 with Mathlib v4.37.1 (commit 58f6e1ab), 2026-12-24.
+# This is NOT an output of lean/build.sh. The session that wrote this repository could not call lean
+# directly; it used wrapper scripts that run the same Lean 4.37.1 binary with the same flags as
+# build.sh (-j1 -DautoImplicit=false, and -DwarningAsError=true for every module but Challenge),
+# from lean/, against prebuilt Mathlib packages at the revisions of lean/lake-manifest.json.
+# Kernel replay (leanchecker) and lake comparator were NOT run for this record.
+
+## Build (every module with warnings as errors, Challenge.lean without that flag)
+F17.Defs: ok
+F17.CheckDisplacement: ok
+F17.CheckBeamSplitter: ok
+F17.Output: ok
+F17.CheckColumns: ok
+F17.Wigner: ok
+F17.CheckConvex: ok
+F17.CheckWigner: ok
+F17.Perturbation: ok
+F17.Checks: ok
+F17.Main: ok
+Solution: ok
+Challenge.lean:93:8: warning: declaration uses `sorry`
+Challenge.lean:99:8: warning: declaration uses `sorry`
+Challenge: ok
+
+## Axioms (the #check and #print axioms lines of build.sh, in a file that imports Solution)
+F17.familyNotExtreme : F17.FamilyNotExtreme
+F17.beamSplitterExtremality_false : ¬F17.BeamSplitterExtremality
+'F17.familyNotExtreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.beamSplitterExtremality_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.familyMidpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.beamSplitterExtremality_false_midpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.beamSplitterState_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.pert_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.convex_wignerPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.mem_extremePoints_iff_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.IsState.hasSum_wigner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.eq_displacement_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.eq_beamSplitter_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.wigner_ketBra_eq_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.displacement_orthonormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.beamSplitter_hongOuMandel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.vacuum_wignerPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.onePhoton_not_wignerPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## Not run at Lean 4.37.1
+# leanchecker, lake build and lake comparator: not run for this record; the Palomar preflight runs
+# lake comparator. Before the port, at Lean 4.33.0 with Mathlib v4.33.0, a separate AI audit agent built
+# the 11 F17 modules with warnings as errors, found only propext, Classical.choice and Quot.sound
+# behind both theorems, and replayed all 11 modules with leanchecker (PASS). The port to 4.37.1
+# changed no statement or definition.

@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["F17.familyNotExtreme", "F17.beamSplitterExtremality_false"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
