@@ -1,63 +1,148 @@
-# Clean-room check of this repository at Lean 4.37.1 with Mathlib v4.37.1 (commit 58f6e1ab), 2026-12-24.
-# This is NOT an output of lean/build.sh. Wrapper scripts copied the 13 Lean files of lean/ (the 11
-# modules of lean/F17/, Challenge.lean and Solution.lean) into a new directory and then:
+# Clean-room check of version 2 of this repository at Lean 4.37.1 with Mathlib v4.37.1 (commit
+# 58f6e1ab), 2026-12-25. This is NOT an output of lean/build.sh. Wrapper scripts copied the 36 Lean
+# files of lean/ (the 34 modules of lean/F17/, Challenge.lean and Solution.lean) into a new
+# directory and then:
 #   1. scanned them for forbidden constructs (sorry, admit, native_decide, axiom, opaque, extern,
 #      implemented_by, unsafe, macros and similar); Challenge.lean is expected to contain sorry,
 #      and nothing was found elsewhere;
-#   2. compiled every module with the Lean 4.37.1 binary and the flags of build.sh
-#      (-j1 -DautoImplicit=false, and -DwarningAsError=true for every module but Challenge;
-#      Challenge.lean was allowed no warning other than its two "declaration uses `sorry`"),
-#      against prebuilt Mathlib packages at the revisions of lean/lake-manifest.json;
-#   3. printed the axioms of the two compared theorems from a file that imports Solution;
-#   4. replayed every one of the 13 modules in the kernel with leanchecker 4.37.1.
+#   2. compiled every module, after the modules it imports, with the Lean 4.37.1 binary and the
+#      flags of build.sh (-j1 -DautoImplicit=false, and -DwarningAsError=true for every module
+#      but Challenge; Challenge.lean was allowed no warning other than its 13 "declaration uses
+#      `sorry`"), against prebuilt Mathlib packages at the revisions of lean/lake-manifest.json;
+#      Challenge.lean printed exactly its 13 `sorry` warnings and the other modules printed
+#      nothing;
+#   3. printed the axioms of the 13 compared theorems from a file that imports Solution;
+#   4. replayed every one of the 36 modules in the kernel with leanchecker 4.37.1.
 # lake comparator was NOT run for this record; Palomar's mechanical verification runs it.
-# SHA-256 of the 13 files checked (identical to the files of this commit):
-#   c3acb326bc7dd89d0ea0c16223cc20622d34877367856548434f6a10fc75d61f  Challenge.lean
-#   b7daa16f2b4ff9b754f9f9007839734aa58759449e58067eebba67b9813232cb  Solution.lean
+# SHA-256 of the 36 files checked (identical to the files of this commit):
+#   b09851fc407130274dce13867d4173121300540bc96caac61f806d1f3ed2a3d9  Challenge.lean
+#   6057b1992e7662f7227ebba61a13b144c0f575f7f2223ae8a844dbe5d6e505bd  Solution.lean
 #   346c610099e5a202c27f0ef35652e129a9613782acdff4003ed62e6b866f1847  F17/CheckBeamSplitter.lean
 #   4c1b7d1579efff490973df296ed5b84cce22cdcbb3f9e8ae724c27a2c8cec886  F17/CheckColumns.lean
 #   48b7e489a3b456065bf2f1f3fc465c82c9aeaee47da773ca9ebe18397ee28b5a  F17/CheckConvex.lean
 #   12f79efb99064a075a65781caf11112206b8d55261447bb72f5d7037312e60cf  F17/CheckDisplacement.lean
-#   88deccb9dc192b9e41ae37228a9d725768e3f91355d271d08a04e205519f8588  F17/Checks.lean
 #   bb182c6c423f64e40bd1bf77f26c393b002b70476893c26dd4d8b7e87578aa6e  F17/CheckWigner.lean
-#   4e07a2484f9f33dfc97b7b7c18ea1d37e8c155086ae37351751ab0aa370d68f9  F17/Defs.lean
-#   f261f849f0fe2c461fbad92095c15aae8b67f8f760cc4e10228a25078eca86c4  F17/Main.lean
+#   88deccb9dc192b9e41ae37228a9d725768e3f91355d271d08a04e205519f8588  F17/Checks.lean
+#   b50a814b0475395e85a5d5849ef7eb5ee1c06c55cd9023f68d0b57f66da1a035  F17/Defs.lean
+#   5a805bc758b39e47b4068e66285586f44632297d7f944f2ed1f153e32788fa4f  F17/DefsMore.lean
+#   1ffb9dd5b8c0a00fa497374bc31fca4873d4dab4e71d641064a177c59de1abeb  F17/Main.lean
+#   df8a142c857e50ea930160ff2cd69161aece370042aca5fb6804c88e026261c4  F17/MainMore.lean
+#   f561a017f023e885ea0f38e4fc1b660e3cf2f016355935be27ccc602d9204071  F17/MoreBSL2.lean
+#   29194a5cd80edd8c7a4b06070631dbff985a989938799728886f24524e575a98  F17/MoreBSPositive.lean
+#   369400984d9c53a29d495f037b8d57f110218564f5217020dda9b4a76f92486a  F17/MoreBeamSplitter.lean
+#   87479a9389fb94fb1452875e495693d89e9a19d51a64c6f3230da81f945360f2  F17/MoreClosure.lean
+#   5302b19d5b21c20682234ed2dc9911aacdb46cd9625c5213c5f8e249d3c03f92  F17/MoreConventions.lean
+#   a57d3876e4e1c7293f1233108d05005736647087c2a88477bc7296af7ff1a161  F17/MoreDensity.lean
+#   94615d31913b2412ce9ae4002e32634b8e15a323c20ac8f10191d35ee9ab56bf  F17/MoreDisplacement.lean
+#   27c62cb01b6db4bb26528c31009f20f3ca25f7834409c38f7cfe1d64acf49817  F17/MoreMixture.lean
+#   568843ec1ef0440134861cef28380642bd6e7e3bb558eff85ff01ddca2867d67  F17/MoreOperators.lean
+#   cccc8a9d35a82fb62aece42772a4b1188034241ba8562c8d99a6ec9246051d16  F17/MoreSeparable.lean
+#   b1523ca2e16809d51e34d9c03c51b5267fae74414a12344c4ca2e389c9ae40c8  F17/MoreSqueezed.lean
+#   fcfaf545e499c343d682cf3fde35d42d67ee0ebd13f1cd956f896de98964de0f  F17/MoreSqueezedNorm.lean
+#   b8c9c19718cca11912c1f954b313a8fe01b89a503539b83342c5960290a83358  F17/MoreSqueezedOutput.lean
+#   945f0323066d003603266c8bc6168c082186ec2a819cb34c6d444215bc988d29  F17/MoreThermal.lean
+#   cfd623ebba8bdb7270184f88d2170c4d8a24c566620bd637283c6bf6e6b04e48  F17/MoreTrace.lean
+#   7f88859b64a7288c7aac8ff60dbd87bf6ba32895fbd7237a3a0531384edef883  F17/MoreTraceNorm.lean
+#   10f5e81be6e58aaf462e5aa571b0b7a189fa97bac7114db227695f5e97165b23  F17/MoreTraceNormState.lean
+#   d8e142b30cb2f1e1f14587d54b240f6557772c140ce6367018027942a1671759  F17/MoreTwoMode.lean
+#   f22af48c4c277292879103e3abb6d3057eb695ac064172b7009067a92550bad9  F17/MoreTwoModeTrace.lean
+#   a9502b7e9570e8f51e043270bc50225ffb5ec5ffcd42d693bf2713772337cd1b  F17/MoreUnitary.lean
+#   77ed3521540c055a7c6c61614cb9f28ccc20e354e7375f9e60d1a98fd3a301b0  F17/MoreWigner.lean
 #   b6211a01eab424592fd24a8f744bcd284c5d6e78457d340e217122bcc1207623  F17/Output.lean
 #   70aaefa6282dc84e5152c6eace01882ede91cc22beb93ad94fa19c4c6878e97f  F17/Perturbation.lean
 #   12103136ce6148a01dba12f7249b3ff7e194990a2dc132e93e3abf05326543bf  F17/Wigner.lean
-# The report follows verbatim; "lane" is the scratch directory of the run.
+# The report follows verbatim, without its line naming the scratch directory of the run. Lean
+# wraps the longest axiom list onto three lines. Times are wall-clock seconds on a shared machine.
 
 == forbidden constructs (Challenge.lean is expected to contain sorry)
-== strict build of 13 modules, 2026 lines
-ok   Challenge (5 s)
-ok   F17/Defs (7 s)
-ok   F17/CheckBeamSplitter (9 s)
-ok   F17/CheckDisplacement (10 s)
-ok   F17/CheckColumns (9 s)
-ok   F17/Output (21 s)
-ok   F17/CheckConvex (12 s)
-ok   F17/Wigner (12 s)
-ok   F17/CheckWigner (11 s)
-ok   F17/Checks (6 s)
-ok   F17/Perturbation (20 s)
-ok   F17/Main (7 s)
-ok   Solution (5 s)
+== strict build of 36 modules, 7699 lines
+ok   F17/Defs (9 s)
+ok   Challenge (9 s)
+ok   F17/CheckBeamSplitter (8 s)
+ok   F17/CheckDisplacement (8 s)
+ok   F17/DefsMore (6 s)
+ok   F17/Output (18 s)
+ok   F17/CheckColumns (11 s)
+ok   F17/MoreSqueezedNorm (9 s)
+ok   F17/MoreDisplacement (11 s)
+ok   F17/MoreBeamSplitter (17 s)
+ok   F17/CheckConvex (14 s)
+ok   F17/MoreSqueezedOutput (12 s)
+ok   F17/Wigner (16 s)
+ok   F17/MoreConventions (10 s)
+ok   F17/MoreUnitary (12 s)
+ok   F17/MoreDensity (14 s)
+ok   F17/CheckWigner (12 s)
+ok   F17/Checks (10 s)
+ok   F17/MoreWigner (11 s)
+ok   F17/Perturbation (26 s)
+ok   F17/MoreThermal (11 s)
+ok   F17/MoreBSPositive (17 s)
+ok   F17/Main (6 s)
+ok   F17/MoreOperators (10 s)
+ok   F17/MoreSqueezed (10 s)
+ok   F17/MoreMixture (14 s)
+ok   F17/MoreTrace (16 s)
+ok   F17/MoreBSL2 (26 s)
+ok   F17/MoreSeparable (16 s)
+ok   F17/MoreTwoMode (27 s)
+ok   F17/MoreTwoModeTrace (18 s)
+ok   F17/MoreTraceNorm (11 s)
+ok   F17/MoreClosure (8 s)
+ok   F17/MoreTraceNormState (10 s)
+ok   F17/MainMore (6 s)
+ok   Solution (7 s)
 == axioms (through Solution)
 'F17.familyNotExtreme' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F17.beamSplitterExtremality_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.MainMore.beamSplitterIsExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.MainMore.beamSplitterConventions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.MainMore.displacementIsExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.MainMore.wignerIsTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.MainMore.statesAreDensityOperators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.MainMore.wignerIsTraceForStates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.MainMore.beamSplitterStatesWignerPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.MainMore.beamSplitterStatesWignerPositiveL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.MainMore.separableBeamSplitterStatesWignerPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.MainMore.separableClosureBeamSplitterStatesWignerPositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F17.MainMore.squeezedVacuaNotExtreme' depends on axioms: [propext, Classical.choice, Quot.sound]
 == kernel replay (leanchecker 4.37.1)
+replayed F17.CheckBeamSplitter (16 s)
 replayed F17.CheckConvex (16 s)
 replayed F17.CheckColumns (17 s)
-replayed F17.CheckBeamSplitter (18 s)
-replayed F17.CheckDisplacement (14 s)
-replayed F17.CheckWigner (14 s)
 replayed F17.Checks (15 s)
-replayed F17.Defs (12 s)
-replayed F17.Main (12 s)
-replayed F17.Output (13 s)
-replayed F17.Wigner (13 s)
-replayed Challenge (12 s)
-replayed F17.Perturbation (15 s)
-replayed Solution (12 s)
-lane: /dev/shm/brett-oqm/lanes/F17-fresh437.152917.2367262
+replayed F17.CheckDisplacement (16 s)
+replayed F17.CheckWigner (16 s)
+replayed F17.Defs (17 s)
+replayed F17.DefsMore (17 s)
+replayed F17.Main (17 s)
+replayed F17.MainMore (15 s)
+replayed F17.MoreBSL2 (17 s)
+replayed F17.MoreBeamSplitter (18 s)
+replayed F17.MoreBSPositive (14 s)
+replayed F17.MoreClosure (14 s)
+replayed F17.MoreConventions (16 s)
+replayed F17.MoreDensity (16 s)
+replayed F17.MoreMixture (16 s)
+replayed F17.MoreDisplacement (18 s)
+replayed F17.MoreOperators (14 s)
+replayed F17.MoreSeparable (14 s)
+replayed F17.MoreSqueezed (15 s)
+replayed F17.MoreSqueezedNorm (13 s)
+replayed F17.MoreSqueezedOutput (14 s)
+replayed F17.MoreThermal (15 s)
+replayed F17.MoreTrace (19 s)
+replayed F17.MoreTraceNorm (16 s)
+replayed F17.MoreTraceNormState (18 s)
+replayed F17.MoreTwoMode (15 s)
+replayed F17.MoreTwoModeTrace (14 s)
+replayed F17.MoreUnitary (16 s)
+replayed F17.MoreWigner (16 s)
+replayed F17.Output (16 s)
+replayed F17.Perturbation (19 s)
+replayed F17.Wigner (14 s)
+replayed Challenge (17 s)
+replayed Solution (16 s)
 PASS

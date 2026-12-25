@@ -1,12 +1,31 @@
-# Checks of this repository at Lean 4.37.1 with Mathlib v4.37.1 (commit 58f6e1ab), 2026-12-24.
-# This is NOT an output of lean/build.sh. The session that wrote this repository could not call lean
-# directly; it used wrapper scripts that run the same Lean 4.37.1 binary with the same flags as
-# build.sh (-j1 -DautoImplicit=false, and -DwarningAsError=true for every module but Challenge),
-# from lean/, against prebuilt Mathlib packages at the revisions of lean/lake-manifest.json.
-# Kernel replay (leanchecker) and lake comparator were NOT run for this record.
+# Checks of version 2 of this repository at Lean 4.37.1 with Mathlib v4.37.1 (commit 58f6e1ab),
+# 2026-12-25. This is NOT an output of lean/build.sh. The session that packaged version 2 could
+# not call lean directly; it used wrapper scripts that run the same Lean 4.37.1 binary with the
+# same flags as build.sh (-j1 -DautoImplicit=false, and -DwarningAsError=true for every module but
+# Challenge), from lean/, against prebuilt Mathlib packages at the revisions of
+# lean/lake-manifest.json. The modules were compiled one at a time, each after the modules it
+# imports, after the last change to the .lean files. The axioms section is the output of the file
+# Axioms.lean that build.sh writes, run with the modules of that build; Lean wraps the longest
+# axiom list onto three lines, and build.sh joins such lines before checking them.
+# Kernel replay (leanchecker): see replay.txt. lake comparator was NOT run for this record.
 
 ## Build (every module with warnings as errors, Challenge.lean without that flag)
 F17.Defs: ok
+F17.DefsMore: ok
+Challenge.lean:455:8: warning: declaration uses `sorry`
+Challenge.lean:461:8: warning: declaration uses `sorry`
+Challenge.lean:473:8: warning: declaration uses `sorry`
+Challenge.lean:478:8: warning: declaration uses `sorry`
+Challenge.lean:482:8: warning: declaration uses `sorry`
+Challenge.lean:487:8: warning: declaration uses `sorry`
+Challenge.lean:492:8: warning: declaration uses `sorry`
+Challenge.lean:497:8: warning: declaration uses `sorry`
+Challenge.lean:501:8: warning: declaration uses `sorry`
+Challenge.lean:506:8: warning: declaration uses `sorry`
+Challenge.lean:511:8: warning: declaration uses `sorry`
+Challenge.lean:517:8: warning: declaration uses `sorry`
+Challenge.lean:523:8: warning: declaration uses `sorry`
+Challenge: ok
 F17.CheckDisplacement: ok
 F17.CheckBeamSplitter: ok
 F17.Output: ok
@@ -17,16 +36,59 @@ F17.CheckWigner: ok
 F17.Perturbation: ok
 F17.Checks: ok
 F17.Main: ok
+F17.MoreBeamSplitter: ok
+F17.MoreConventions: ok
+F17.MoreDisplacement: ok
+F17.MoreWigner: ok
+F17.MoreDensity: ok
+F17.MoreUnitary: ok
+F17.MoreBSPositive: ok
+F17.MoreOperators: ok
+F17.MoreMixture: ok
+F17.MoreTrace: ok
+F17.MoreBSL2: ok
+F17.MoreSeparable: ok
+F17.MoreTwoMode: ok
+F17.MoreTwoModeTrace: ok
+F17.MoreTraceNorm: ok
+F17.MoreTraceNormState: ok
+F17.MoreClosure: ok
+F17.MoreSqueezedNorm: ok
+F17.MoreSqueezedOutput: ok
+F17.MoreThermal: ok
+F17.MoreSqueezed: ok
+F17.MainMore: ok
 Solution: ok
-Challenge.lean:93:8: warning: declaration uses `sorry`
-Challenge.lean:99:8: warning: declaration uses `sorry`
-Challenge: ok
 
 ## Axioms (the #check and #print axioms lines of build.sh, in a file that imports Solution)
 F17.familyNotExtreme : F17.FamilyNotExtreme
 F17.beamSplitterExtremality_false : ¬F17.BeamSplitterExtremality
+F17.MainMore.beamSplitterIsExp : F17.BeamSplitterIsExp
+F17.MainMore.beamSplitterConventions : F17.BeamSplitterConventions
+F17.MainMore.displacementIsExp : F17.DisplacementIsExp
+F17.MainMore.wignerIsTrace : F17.WignerIsTrace
+F17.MainMore.statesAreDensityOperators : F17.StatesAreDensityOperators
+F17.MainMore.wignerIsTraceForStates : F17.WignerIsTraceForStates
+F17.MainMore.beamSplitterStatesWignerPositive : F17.BeamSplitterStatesWignerPositive
+F17.MainMore.beamSplitterStatesWignerPositiveL2 : F17.BeamSplitterStatesWignerPositiveL2
+F17.MainMore.separableBeamSplitterStatesWignerPositive : F17.SeparableBeamSplitterStatesWignerPositive
+F17.MainMore.separableClosureBeamSplitterStatesWignerPositive : F17.SeparableClosureBeamSplitterStatesWignerPositive
+F17.MainMore.squeezedVacuaNotExtreme : F17.SqueezedVacuaNotExtreme
 'F17.familyNotExtreme' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F17.beamSplitterExtremality_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.MainMore.beamSplitterIsExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.MainMore.beamSplitterConventions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.MainMore.displacementIsExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.MainMore.wignerIsTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.MainMore.statesAreDensityOperators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.MainMore.wignerIsTraceForStates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.MainMore.beamSplitterStatesWignerPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.MainMore.beamSplitterStatesWignerPositiveL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.MainMore.separableBeamSplitterStatesWignerPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.MainMore.separableClosureBeamSplitterStatesWignerPositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F17.MainMore.squeezedVacuaNotExtreme' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F17.familyMidpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F17.beamSplitterExtremality_false_midpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F17.beamSplitterState_family' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -41,10 +103,3 @@ F17.beamSplitterExtremality_false : ¬F17.BeamSplitterExtremality
 'F17.beamSplitter_hongOuMandel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F17.vacuum_wignerPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F17.onePhoton_not_wignerPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-## Not run at Lean 4.37.1
-# leanchecker, lake build and lake comparator: not run for this record; the Palomar preflight runs
-# lake comparator. Before the port, at Lean 4.33.0 with Mathlib v4.33.0, a separate AI audit agent built
-# the 11 F17 modules with warnings as errors, found only propext, Classical.choice and Quot.sound
-# behind both theorems, and replayed all 11 modules with leanchecker (PASS). The port to 4.37.1
-# changed no statement or definition.

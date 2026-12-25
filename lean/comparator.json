@@ -1,6 +1,20 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["F17.familyNotExtreme", "F17.beamSplitterExtremality_false"],
+  "theorem_names": [
+    "F17.familyNotExtreme",
+    "F17.beamSplitterExtremality_false",
+    "F17.MainMore.beamSplitterIsExp",
+    "F17.MainMore.beamSplitterConventions",
+    "F17.MainMore.displacementIsExp",
+    "F17.MainMore.wignerIsTrace",
+    "F17.MainMore.statesAreDensityOperators",
+    "F17.MainMore.wignerIsTraceForStates",
+    "F17.MainMore.beamSplitterStatesWignerPositive",
+    "F17.MainMore.beamSplitterStatesWignerPositiveL2",
+    "F17.MainMore.separableBeamSplitterStatesWignerPositive",
+    "F17.MainMore.separableClosureBeamSplitterStatesWignerPositive",
+    "F17.MainMore.squeezedVacuaNotExtreme"
+  ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

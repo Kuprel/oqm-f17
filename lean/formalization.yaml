@@ -13,14 +13,15 @@ project:
     advantage, and D₊ is the set of states without it; by a Krein–Milman theorem for D₊ proved in
     a companion paper (arXiv:2512.14820), describing D₊ comes down to describing its extreme
     points, and the source proves that beam-splitter states of two Fock states are extreme (its
-    Theorem 4). This formalization proves that the answer is negative, for the family claimed by
-    The Omega Institute (trureturing repository, pull request #14609): for every real a > 0 the
+    Theorem 4). Version 1 of this formalization proves that the answer is negative, for the family
+    claimed by The Omega Institute (trureturing repository, pull request #14609): for every real a > 0 the
     beam-splitter state σ of (|0⟩ + a|2⟩)/√(1+a²) and (|0⟩ − a|2⟩)/√(1+a²) lies in D₊ and is not
     an extreme point of D₊; the repository also proves, outside the compared statements, that σ is
     the midpoint of two distinct states of D₊, both supported on the Fock levels 0 to 4. Operators
-    are represented by their matrices in the Fock basis. The displacement operator and the balanced beam splitter are given by closed formulas
-    for their matrix elements, which are proved to be the only matrices with the vacuum element
-    and the ladder relations of exp(αa† − α*a) and exp(π/4 (a†b − ab†)). The Wigner function is
+    are represented by their matrices in the Fock basis. The displacement operator and the
+    balanced beam splitter are given by closed formulas for their matrix elements, which are
+    proved to be the only matrices with the vacuum element and the ladder relations of
+    exp(αa† − α*a) and exp(π/4 (a†b − ab†)). The Wigner function is
     defined as the Fock-basis series of (2/π) Tr[ρ D(α)(−1)^(a†a) D(α)†]; it is proved to
     converge for every state and to agree with the paper's Laguerre formula on |m⟩⟨n|. Mathlib's
     extreme points of D₊, defined by open segments, are proved to be the paper's, defined by
@@ -28,6 +29,26 @@ project:
     and 4. Up to a Gaussian factor its Wigner function is a sum of two squares, and a Hermitian
     operator H on the same levels has a Wigner function proportional to the second square. The
     two states are σ ± ε (H − 8σ)/(1+a²)² with ε = a⁶/(100(1+a²)²).
+    Version 2 adds eleven compared theorems. Six connect the definitions with the operators of the
+    paper: the closed formula for the beam splitter is the matrix exponential exp(π/4 (a†b − ab†))
+    on each block of fixed total photon number (Mathlib's NormedSpace.exp); for the family, the
+    opposite sign of the beam splitter (the parity on the second mode, the convention of the pull
+    request's repository), keeping the other output mode and exchanging the inputs give the same
+    state; the closed formula for D(α) is the sum of the exponential series of αa† − α*a on Fock
+    states; D(α)(−1)^(a†a)D(α)† = D(2α)(−1)^(a†a), and the Wigner series is (2/π) Tr[ρ Π(α)] for
+    matrices of finite support; the matrices satisfying IsState are exactly the density operators on
+    ℓ²(ℕ), a density operator being a positive operator with Σₙ ⟨bₙ, T bₙ⟩ = 1 in every Hilbert
+    basis, as Mathlib has no trace-class operators; and for every state the Wigner series converges
+    to (2/π) Tr[T D P D†] in every Hilbert basis, for the density operator T of the state and
+    unitary operators D, P with the matrices of D(α) and (−1)^(a†a). The other five prove two
+    further claims of the paper. Beam-splitter states are Wigner-positive (caption of Figure 3): for
+    Fock-bounded pure inputs, for all unit vectors of ℓ²(ℕ), for Tr₂[U ρ_sep U†] with ρ_sep a finite
+    or countable convex combination of product states, and for ρ_sep in the closure of these
+    combinations for the truncated trace norm sup_N ‖P_N X P_N‖₁ (P_N the projection onto total
+    photon number at most N), which contains Werner's trace-norm closure of the separable states.
+    Without the Fock-bounded hypothesis the answer is negative (Section 6): for r ≠ 0 the squeezed
+    vacua S(r)|0⟩ and S(−r)|0⟩ give a Wigner-positive beam-splitter state that is not extreme. Which
+    Fock-bounded pairs give extreme points remains open.
   authors:
     - "Brett Kuprel"
   license: "Apache-2.0"
@@ -69,7 +90,10 @@ sources:
       definitions of the source paper as Fock-basis matrices (with its beam-splitter convention
       and the full set D₊ of states of any Fock support), so the two steps that the pull request leaves as
       unformalized readings, a parity correspondence between beam-splitter conventions and the
-      passage from a finite-support midpoint to the full set D₊, do not arise. It normalizes H to
+      passage from a finite-support midpoint to the full set D₊, do not arise; version 2 also proves,
+      for the family, that the beam-splitter convention of the pull request's repository (the
+      opposite sign, which is the parity on the second mode) gives the same state
+      (F17.MainMore.beamSplitterConventions). It normalizes H to
       trace 8 and uses its own perturbation size ε = a⁶/(100(1+a²)²), proposed by an AI statement
       reviewer of this project because the bounds of this project's original proof plan fail for
       small a. The pull request's Lean file was not used. According to its provenance section,
@@ -88,20 +112,36 @@ sources:
     id: "arXiv:2512.14831v3"
     type: "paper"
     location: >-
-      https://arxiv.org/abs/2512.14831v3, Section 6, Conclusion and open problems (the question);
-      Section 2 and Appendix A (the definitions)
-    relationship: "background"
+      https://arxiv.org/abs/2512.14831v3, Section 6, Conclusion and open problems (the question
+      and the squeezed-vacuum remark); Section 2 and Appendix A (the definitions); caption of
+      Figure 3 and Section 3.1 (beam-splitter states are Wigner positive)
+    relationship: "formalizes"
     license: "unknown"
     author_endorsement: "not-contacted"
     note: >-
-      Poses the question in Section 6 and supplies the definitions that Challenge.lean follows:
-      the set D₊ of Wigner-positive states, the Wigner function (2/π) Tr[ρ Π(α)] with the
-      displaced parity Π(α), the balanced beam splitter exp(π/4 (a†b − ab†)) with the second
-      output mode traced out, beam-splitter states, and extreme points defined by midpoints.
-      F17/Checks.lean compares the definitions with the paper, including its Laguerre formula
-      for the Wigner function of |m⟩⟨n| (Appendix A). The paper does not contain the negative
-      answer. It remarks that the answer is negative without the Fock-bounded hypothesis (two
-      squeezed vacua of orthogonal quadratures); that remark is not formalized here.
+      Poses the question in Section 6 and supplies the definitions that Challenge.lean follows: the
+      set D₊ of Wigner-positive states, the Wigner function (2/π) Tr[ρ Π(α)] with the displaced
+      parity Π(α), the balanced beam splitter exp(π/4 (a†b − ab†)) with the second output mode
+      traced out, beam-splitter states, and extreme points defined by midpoints. The paper does not
+      contain the negative answer, which version 1 proves for the family of the pull request.
+      Version 2 proves that the definitions are the paper's operators
+      (F17.MainMore.beamSplitterIsExp, displacementIsExp, wignerIsTrace, statesAreDensityOperators,
+      wignerIsTraceForStates) and formalizes two claims of the paper. First, "Beam-splitter states
+      are always Wigner positive" (caption of Figure 3), with the paper's Definition "Beam-splitter
+      state" (Section 2.2, σ = Tr₂[U ρ_sep U†] for a separable ρ_sep):
+      F17.MainMore.beamSplitterStatesWignerPositive (Fock-bounded pure inputs),
+      beamSplitterStatesWignerPositiveL2 (all unit vectors of ℓ²(ℕ)),
+      separableBeamSplitterStatesWignerPositive (countable convex combinations of product states)
+      and separableClosureBeamSplitterStatesWignerPositive (their closure for a truncated trace
+      norm, which contains Werner's closure). The proof follows the paper's reason (Section 3.1: the
+      Wigner function "corresponds to the absolute square of a cross Wigner function"):
+      F17.wigner_beamSplitterState proves W_σ(α) = (2/π)|⟨ψ|D(√2α)(−1)^(a†a)|χ⟩|². Second, the
+      remark of Section 6 that the answer is negative without the Fock-bounded hypothesis, "as can
+      be seen by considering the beam-splitter state obtained from two squeezed vacuum states of
+      orthogonal quadratures": F17.MainMore.squeezedVacuaNotExtreme, which follows this indication
+      (the state is thermal, and the midpoint of two distinct states of D₊). Recorded as formalizes
+      because these statements are the paper's own claims, for all the inputs its definition admits,
+      and the proofs follow its indications.
   - title: "F17: Extremality of Fock-bounded beam-splitter states among Wigner-positive states"
     contributors:
       - name: "Jean-Philippe Bruneton"
@@ -115,9 +155,35 @@ sources:
     license: "CC-BY-4.0"
     author_endorsement: "not-contacted"
     note: >-
-      The catalogue entry from which the question was taken. It states the question, lists the
-      pull request of The Omega Institute as a claimed solution, and records that the pull
-      request leaves two reading steps unformalized.
+      The catalogue entry from which the question was taken. It states the question, lists the pull
+      request of The Omega Institute as a claimed solution (proved here as F17.familyNotExtreme),
+      and records that the pull request leaves two reading steps unformalized. Its statement and
+      definitions also record two facts that version 2 proves: that without the Fock-bounded
+      hypothesis two squeezed vacua of orthogonal quadratures give a non-extreme beam-splitter state
+      (F17.MainMore.squeezedVacuaNotExtreme), and that beam-splitter states of pure inputs have
+      non-negative Wigner functions, which the entry derives from a convolution of the two input
+      Wigner functions (F17.MainMore.beamSplitterStatesWignerPositiveL2, proved here along another
+      route, as the absolute square of a cross Wigner function). The entry credits these facts to
+      the source paper and to Van Herstraeten and Cerf, both listed as sources; the entry itself
+      supplies the formulation, hence background.
+  - title: "Quantum Wigner entropy"
+    authors:
+      - "Zacharie Van Herstraeten"
+      - "Nicolas J. Cerf"
+    id: "arXiv:2105.12843"
+    type: "paper"
+    location: "Phys. Rev. A 104, 042211 (2021)"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      According to the catalogue entry F17, this paper introduced the beam-splitter construction:
+      interfering two states on a balanced beam splitter and discarding one output gives a state
+      whose Wigner function is a rescaled convolution of the two input Wigner functions, hence
+      non-negative for any pure inputs. Version 2 proves this positivity
+      (F17.MainMore.beamSplitterStatesWignerPositive for Fock-bounded pure inputs,
+      beamSplitterStatesWignerPositiveL2 for all unit vectors, and the separable versions) along
+      another route, the source paper's absolute square of a cross Wigner function; hence
+      independently-proves. This paper was not read for this formalization.
   - title: "Characterising the sets of quantum states with non-negative Wigner function"
     authors:
       - "Nicolas J. Cerf"
@@ -133,10 +199,12 @@ sources:
     license: "unknown"
     author_endorsement: "not-contacted"
     note: >-
-      Companion paper of the source; context only, not used in the proof. The source states
+      Companion paper of the source; context only, not used in the proofs. The source states
       informally, citing Theorem 40 of this paper, a Krein–Milman theorem for D₊: D₊ is the
       trace-norm closed convex hull of its extreme points, so its extreme points are its building
-      blocks.
+      blocks. The source also cites from it two lemmas on the extreme points of convex subsets and a
+      map that sends the boundary of the set of states onto the boundary of D₊ by mixing with the
+      vacuum. No theorem of this package proves these results.
   - title: "Extending Hudson's theorem to mixed quantum states"
     authors:
       - "Aikaterini Mandilara"
@@ -162,33 +230,49 @@ related_formalizations:
       request's account, the parity correspondence with the source's beam-splitter convention
       and the passage from the finite-support midpoint to the full set of Wigner-positive states
       are not formalized there. It was not used here. The present package encodes the source's
-      definitions as Fock-basis matrices and proves the statement for the full set D₊.
+      definitions as Fock-basis matrices and proves the statement for the full set D₊; version 2
+      also proves, for this family, that the repository's convention gives the same state.
 
 status:
   scope: >-
-    Compared theorems (Solution.lean, proved in F17/Main.lean): F17.familyNotExtreme :
-    F17.FamilyNotExtreme, that for every real a > 0 the vectors (|0⟩ ± a|2⟩)/√(1+a²) are
-    normalized pure states with finite Fock support and their beam-splitter state is in D₊
-    (F17.WignerPositive) but not in Set.extremePoints ℝ D₊; and
-    F17.beamSplitterExtremality_false : ¬ F17.BeamSplitterExtremality, the negative answer to
-    the question, deduced from the first at a = 1/2. Outside the comparison the package also
-    proves the explicit decomposition into two distinct states of D₊ supported on the Fock
-    levels up to 4 (familyMidpoint), the negative answer with the paper's midpoint definition
-    of extreme points (beamSplitterExtremality_false_midpoints), and checks of the definitions:
-    displacement and beamSplitter are the only matrices with the vacuum element and ladder
-    relations of the operator exponentials (eq_displacement_iff, eq_beamSplitter_iff); the
-    Wigner function of |m⟩⟨n| is the paper's Laguerre formula (wigner_ketBra_eq_source); the
-    Wigner series converges absolutely for every state (IsState.summable_wigner_inner,
-    IsState.summable_wigner_outer, IsState.hasSum_wigner); D₊ is convex and its Mathlib extreme
-    points are the paper's (convex_wignerPositive, mem_extremePoints_iff_midpoint); |0⟩⟨0| is in D₊ and |1⟩⟨1| is not. Modelling: operators on
-    ℓ²(ℕ) are given by their matrices in the Fock basis; a state is a matrix that is positive
-    semidefinite on finitely supported vectors and whose diagonal sums to one; a Fock-bounded
-    pure state is a normalized finitely supported vector; the displacement operator and the
-    beam splitter are closed formulas for their matrix elements; the beam-splitter state keeps
-    the first output mode and traces out the second, as in the paper. sorry_count and
-    sorry_in_definitions count the proof development (lean/F17 and Solution.lean);
-    Challenge.lean contains two deliberate sorry placeholders, one per compared statement, as
-    the Challenge/Solution layout requires.
+    Compared theorems (Solution.lean), thirteen. Version 1, proved in F17/Main.lean:
+    F17.familyNotExtreme : F17.FamilyNotExtreme, that for every real a > 0 the vectors (|0⟩ ±
+    a|2⟩)/√(1+a²) are normalized pure states with finite Fock support and their beam-splitter state
+    is in D₊ (F17.WignerPositive) but not in Set.extremePoints ℝ D₊; and
+    F17.beamSplitterExtremality_false : ¬ F17.BeamSplitterExtremality, the negative answer to the
+    question, deduced from the first at a = 1/2. Version 2, proved in F17/MainMore.lean, with the
+    statements at the end of F17/Defs.lean: F17.MainMore.beamSplitterIsExp (beamSplitter is exp(π/4
+    (a†b − ab†)), block by block); F17.MainMore.beamSplitterConventions (other conventions give the
+    same state for the family); F17.MainMore.displacementIsExp (displacement is the exponential
+    series of αa† − α*a on Fock states); F17.MainMore.wignerIsTrace (the displaced parity is
+    D(2α)(−1)^(a†a), and wigner is the trace for matrices of finite support);
+    F17.MainMore.statesAreDensityOperators (IsState describes exactly the density operators on
+    ℓ²(ℕ)); F17.MainMore.wignerIsTraceForStates (for every state the Wigner series converges to the
+    trace (2/π) Tr[T D P D†] in every Hilbert basis); F17.MainMore.beamSplitterStatesWignerPositive,
+    beamSplitterStatesWignerPositiveL2, separableBeamSplitterStatesWignerPositive and
+    separableClosureBeamSplitterStatesWignerPositive (beam-splitter states are Wigner-positive, for
+    Fock-bounded pure inputs, square-summable inputs, countable convex combinations of product
+    states and their closure for the truncated trace norm); and F17.MainMore.squeezedVacuaNotExtreme
+    (two squeezed vacua of orthogonal quadratures give a Wigner-positive beam-splitter state that is
+    not extreme). Outside the comparison the package also proves the explicit decomposition into two
+    distinct states of D₊ supported on the Fock levels up to 4 (familyMidpoint), the negative answer
+    with the paper's midpoint definition of extreme points
+    (beamSplitterExtremality_false_midpoints), and checks of the definitions: displacement and
+    beamSplitter are the only matrices with the vacuum element and ladder relations of the operator
+    exponentials (eq_displacement_iff, eq_beamSplitter_iff); the Wigner function of |m⟩⟨n| is the
+    paper's Laguerre formula (wigner_ketBra_eq_source); the Wigner series converges absolutely for
+    every state (IsState.summable_wigner_inner, IsState.summable_wigner_outer,
+    IsState.hasSum_wigner); D₊ is convex and its Mathlib extreme points are the paper's
+    (convex_wignerPositive, mem_extremePoints_iff_midpoint); |0⟩⟨0| is in D₊ and |1⟩⟨1| is not; and
+    the truncated trace norm of every two-mode state is 1 (twoModeTraceNorm_of_isTwoModeState).
+    Modelling: operators on ℓ²(ℕ) are given by their matrices in the Fock basis; a state is a matrix
+    that is positive semidefinite on finitely supported vectors and whose diagonal sums to one; a
+    Fock-bounded pure state is a normalized finitely supported vector; the displacement operator and
+    the beam splitter are closed formulas for their matrix elements, proved in version 2 to be the
+    operator exponentials; the beam-splitter state keeps the first output mode and traces out the
+    second, as in the paper. sorry_count and sorry_in_definitions count the proof development
+    (lean/F17 and Solution.lean); Challenge.lean contains thirteen deliberate sorry placeholders,
+    one per compared statement, as the Challenge/Solution layout requires.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -196,20 +280,22 @@ status:
     - "Classical.choice"
     - "Quot.sound"
   gaps: >-
-    Not formalized: that the matrices satisfying IsState are exactly the density operators on
-    ℓ²(ℕ) (standard, and stated in a docstring); that the closed formulas equal the operator
-    exponentials exp(αa† − α*a) and exp(π/4 (a†b − ab†)) (only the characterizing vacuum and
-    ladder relations are proved; an AI audit agent reported numerical agreement, with a script
-    that is not in the repository); that the Fock series of the Wigner function equals the
-    trace (2/π) Tr[ρ Π(α)], including the displaced-parity identity
-    D(α)(−1)^(a†a)D(α)† = D(2α)(−1)^(a†a) used to write it (the usual formula for a trace;
-    agreement with the paper's Laguerre formula is proved); that the other conventions for the
-    beam splitter (opposite sign, the other output mode kept, inputs exchanged) give the same
-    state for this family (by an elementary parity and rotation argument given in the README,
-    also checked numerically at three values of a); that every beam-splitter state of
-    Fock-bounded inputs is in D₊ (proved for the family, which is all the compared theorems
-    need); and the paper's remark that the answer is negative without the Fock-bounded
-    hypothesis. Still open, and not addressed: which Fock-bounded pairs do give extreme points.
+    Version 2 formalizes what version 1 listed here (states as density operators, the closed
+    formulas as operator exponentials, the Wigner series as the trace, the other beam-splitter
+    conventions for the family, the Wigner positivity of beam-splitter states, and the
+    squeezed-vacuum remark). Still not stated in Lean: the comparison of the truncated trace norm
+    twoModeTraceNorm with the usual trace norm Tr √(X†X) (never larger, equal on trace-class
+    matrices), which shows that IsSeparableClosure contains, and equals, Werner's trace-norm closure
+    of the separable states, a reading step because Mathlib has no trace-class operators; the step
+    from the exponential series of αa† − α*a on Fock states to the unitary group generated by its
+    closure (Fock states are analytic vectors); the derivation of the closed formula squeezedVacuum
+    from exp(r(a² − a†²)/2)|0⟩ (the theorem exhibits explicit unit vectors of infinite Fock support,
+    whatever their name; the formula was checked numerically by the statement reviewer); and the
+    independence of the general question from the sign convention of the beam splitter (σ₋(ψ, χ) =
+    σ₊(ψ, Pχ) with P the parity, which maps Fock-bounded pure states to Fock-bounded pure states).
+    Wigner functions of quasi-states (trace-class operators that are not positive), which the paper
+    also considers, are not used by D₊ or by the question. Still open, and not addressed: which
+    Fock-bounded pairs give extreme points.
 
 automation:
   methods:
@@ -228,10 +314,10 @@ automation:
         definitions numerically. A porting agent moved the package to Lean 4.37.1 and the module
         system and wrote Challenge.lean and Solution.lean. A documentation agent wrote the
         README, this file and lean/build.sh. Claude Code agents also wrote the preflight
-        workflow and produced the check records in output/, the last of them a clean-room build
-        and leanchecker 4.37.1 replay of all 13 modules. Roles of the models: claude-opus-5-6 wrote the
-        statement, the statement review, the proof and the audit; claude-opus-5-5 did the port
-        and the documentation and took part in the coordination.
+        workflow and produced the check records of version 1 in output/, which those of version 2
+        replaced. Roles of the models: claude-opus-5-6 wrote the statement, the statement review,
+        the proof and the audit; claude-opus-5-5 did the port and the documentation and took part
+        in the coordination.
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -240,31 +326,75 @@ automation:
         The agents worked from written briefs: prove the claim recorded in the catalogue entry
         in Lean, from a fixed statement, with no sorry and no axiom beyond propext,
         Classical.choice and Quot.sound, and check that the definitions match the sources.
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        Version 2, on 25 December 2026, under the direction of Brett Kuprel. Claude Code agents
+        running claude-opus-5-5 stated eleven further results (the propositions now at the end of
+        F17/Defs.lean, first written in F17/DefsMore.lean: the definitions are the paper's
+        operators, the other beam-splitter conventions for the family, and the paper's claims on the
+        Wigner positivity of beam-splitter states and on squeezed vacua), checked them numerically
+        with Python, and proved them in new modules (F17/MoreBeamSplitter.lean to
+        F17/MoreSqueezed.lean, and F17/MainMore.lean), without changing any definition or statement
+        of version 1. A separate agent session (claude-opus-5-5), which did not write them, reviewed
+        the new statements against the paper's source with compiled sanity checks, in three rounds.
+        The first found that one conjunct of WignerIsTrace was only a rewrite of the definition, so
+        that the trace identity was proved only for finite support, and that the Wigner positivity
+        statement covered only Fock-bounded pure inputs, fewer than the paper's claim. The proving
+        agents removed that conjunct and added WignerIsTraceForStates and the statements for
+        square-summable and separable inputs; the second round found them faithful, asked for one
+        citation fix and noted that the separable inputs did not yet include Werner's trace-norm
+        closure. The proving agents then added the closure statement, with the truncated trace
+        norm, and the third round found it faithful. A
+        packaging agent session (claude-opus-5-5) moved the new definitions, unchanged, to the end
+        of F17/Defs.lean in the order of Challenge.lean, so that both files give the auxiliary
+        proofs inside definitions the same names; printed every definition of both files with pp.all
+        and found the outputs identical; added the eleven theorems to Challenge.lean, Solution.lean
+        and comparator.json; corrected the docstrings and the README where the new results had made
+        them false; extended lean/build.sh; ran a clean-room build with a leanchecker replay of
+        every module (output/); and updated this metadata. The agents compiled only through wrapper
+        scripts around the Lean binary.
+      cost:
+        wall_time: "not tracked; file times show roughly four hours on 25 December 2026, from the first proof module of version 2 (about 06:00) to the end of the third review round (about 09:40), followed by the packaging"
+        spend_usd: "not tracked"
+        hardware: "Lean builds on a local Linux machine; the models through Anthropic's service"
+      prompting_notes: >-
+        The agents were given the paper's source as data, the catalogue entry, the fixed statement
+        file of version 1, and the campaign's rules: no sorry, no added axioms, no native_decide or
+        other trusted-code shortcuts, never weaken a statement, and never change a fixed statement
+        file.
   spend_usd: "not tracked"
   notes: >-
-    AI assistance was material: Claude wrote the Lean statement, the proofs, the README and
-    this metadata. Brett Kuprel directed the work and is the human author and maintainer. The
+    AI assistance was material: Claude wrote the Lean statements, the proofs, the README and
+    this metadata, in two versions of the package. Brett Kuprel directed the work and is the human author and maintainer. The
     counterexample and the idea of its proof are credited to The Omega Institute, and the
     question to Van Herstraeten, Davis, Dias, Prata, Cerf and Chabaud.
 
 fidelity:
   divergences: >-
-    With respect to the paper: states are matrices in the Fock basis rather than density
-    operators; the displacement operator and the balanced beam splitter are closed formulas for
-    their matrix elements, characterized in Lean by their vacuum and ladder relations, rather
-    than operator exponentials; the Wigner function is the Fock-basis series of
-    (2/π) Tr[ρ Π(α)]; extreme points are Mathlib's, defined by open segments, which Lean proves
-    equivalent on D₊ to the paper's midpoint definition. With respect to the pull request: the
-    beam-splitter convention and the set D₊ are the paper's, with no cutoff on the Fock
-    support, so no parity correspondence or finite-support reading is needed; the perturbation
-    H is normalized to trace 8, and the perturbation size is ε = a⁶/(100(1+a²)²). The facts
-    listed under status.gaps are not formalized.
+    With respect to the paper: states are matrices in the Fock basis rather than density operators
+    (version 2 proves the two descriptions equivalent, with density operators defined by Σₙ ⟨bₙ, T
+    bₙ⟩ = 1 in every Hilbert basis since Mathlib has no trace-class operators); the displacement
+    operator and the balanced beam splitter are closed formulas for their matrix elements,
+    characterized in Lean by their vacuum and ladder relations and proved in version 2 to be the
+    operator exponentials; the Wigner function is the Fock-basis series of (2/π) Tr[ρ Π(α)], proved
+    in version 2 to be that trace for every state; extreme points are Mathlib's, defined by open
+    segments, which Lean proves equivalent on D₊ to the paper's midpoint definition. Werner's
+    trace-norm closure of the separable states is replaced by the closure for the truncated trace
+    norm sup_N ‖P_N X P_N‖₁, which contains it (see status.gaps). The squeezed vacua are given by
+    their closed formula. With respect to the pull request: the beam-splitter convention and the set
+    D₊ are the paper's, with no cutoff on the Fock support, so no parity correspondence or
+    finite-support reading is needed; the perturbation H is normalized to trace 8, and the
+    perturbation size is ε = a⁶/(100(1+a²)²).
 
 review:
   status: "agent-reviewed"
   reviewers:
     - "Claude Code statement-review agent (claude-opus-5-6), separate from the prover"
     - "Claude Code audit agent (claude-opus-5-6), separate from the prover"
+    - "Claude Code statement-review agent (claude-opus-5-5) for version 2, separate from the agents that stated and proved the new results"
   notes: >-
     Before the proof, a separate AI agent checked the statement against the paper and the claim
     (verdict: ok), with numerical checks of the definitions; it proposed the perturbation size
@@ -274,11 +404,23 @@ review:
     constant reachable from the package, checked the definitions numerically against truncated
     matrix exponentials, a partial trace and the paper's formulas, and compared every docstring
     with the code (verdict: faithful and complete). After the port to Lean 4.37.1 the package
-    was rebuilt with warnings as errors and its axioms printed (output/audit.txt). On 24
+    was rebuilt with warnings as errors and its axioms printed. On 24
     December 2026 a clean-room build of all 13 modules (the 11 F17 modules, Challenge and
     Solution) with warnings as errors (Challenge.lean allowed only its two sorry warnings) and
-    a kernel replay of all 13 with leanchecker 4.37.1 passed (output/replay.txt). lake comparator has not been run locally; Palomar's mechanical
-    verification runs it. No human expert has reviewed the statement or the proof.
+    a kernel replay of all 13 with leanchecker 4.37.1 passed. Version 2: a separate AI agent
+    reviewed the eleven new statements against the paper's source in three rounds, with compiled
+    sanity checks (each theorem has exactly the stated type and only the three standard axioms;
+    the hypotheses of WignerIsTraceForStates can be met; IsSeparable and IsSeparableClosure hold
+    for products of states; the truncated trace norm of a two-mode state is 1), and found every
+    statement faithful in its final form; the steps of this review are listed under automation.
+    The packaging agent checked, with pp.all, that every definition (of version 1 and of version 2)
+    elaborates identically in F17/Defs.lean and in Challenge.lean, auxiliary proof names included,
+    and that the definitions of version 1 elaborate as in version 1. On 25 December 2026 a
+    clean-room build of all 36 modules of version 2 with warnings as errors (Challenge.lean
+    allowed only its 13 sorry warnings), the axioms of the 13 compared theorems (propext,
+    Classical.choice, Quot.sound) and a kernel replay of all 36 with leanchecker 4.37.1 passed
+    (output/replay.txt). lake comparator has not been run locally; Palomar's mechanical
+    verification runs it. No human expert has reviewed the statements or the proofs.
 
 alignment:
   namespace: "F17"
@@ -304,9 +446,108 @@ alignment:
         Set.extremePoints (open segments), proved equal on D₊ to the paper's midpoint notion
         (F17.mem_extremePoints_iff_midpoint); F17.beamSplitterExtremality_false_midpoints proves
         the negative answer with the midpoint notion directly.
+    - source: >-
+        The beam splitter of the paper (Section 2.2), U = exp(π/4 (a†b − ab†)), has the matrix
+        beamSplitter
+      lean: "F17.MainMore.beamSplitterIsExp"
+      module: "F17.MainMore"
+      status: "proved"
+      note: >-
+        Block by block: the generator keeps the total photon number, and on each block Mathlib's
+        NormedSpace.exp of (π/4) times the generator has the entries of beamSplitter. A bridge
+        between the definitions and the paper.
+    - source: >-
+        Other conventions for the beam splitter (opposite sign, the other output mode kept, the
+        inputs exchanged) give the same state for the family (|0⟩ ± a|2⟩)/√(1+a²)
+      lean: "F17.MainMore.beamSplitterConventions"
+      module: "F17.MainMore"
+      status: "proved"
+      note: >-
+        For every real a, all eight combinations; the opposite sign is the convention of the pull
+        request's repository. Not a claim of the paper.
+    - source: >-
+        The displacement operator of the paper (Section 2), D(α) = exp(αa† − α*a), has the matrix
+        displacement α
+      lean: "F17.MainMore.displacementIsExp"
+      module: "F17.MainMore"
+      status: "proved"
+      note: >-
+        On Fock states: the series of the matrix powers of αa† − α*a divided by k! converges
+        entrywise to displacement α. A bridge between the definitions and the paper.
+    - source: >-
+        The Wigner function of the paper (Section 2.1), W(α) = (2/π) Tr[ρ D(α)(−1)^(a†a) D(α)†], for
+        matrices of finite support
+      lean: "F17.MainMore.wignerIsTrace"
+      module: "F17.MainMore"
+      status: "proved"
+      note: >-
+        Also D(α)(−1)^(a†a)D(α)† = D(2α)(−1)^(a†a), as a convergent matrix product.
+    - source: >-
+        States of the paper (Section 2): the positive trace-class operators of trace one on ℓ²(ℕ)
+        are exactly the matrices satisfying IsState
+      lean: "F17.MainMore.statesAreDensityOperators"
+      module: "F17.MainMore"
+      status: "proved"
+      note: >-
+        A density operator is a positive bounded operator with Σₙ ⟨bₙ, T bₙ⟩ = 1 in every Hilbert
+        basis; Mathlib has no trace-class operators. The operator of a matrix is unique.
+    - source: >-
+        The Wigner function of the paper, (2/π) Tr[ρ Π(α)], for every state, of finite or infinite
+        Fock support
+      lean: "F17.MainMore.wignerIsTraceForStates"
+      module: "F17.MainMore"
+      status: "proved"
+      note: >-
+        The two series of wigner converge, unitary operators with the matrices of D(α) and
+        (−1)^(a†a) exist, and Σₙ (2/π) ⟨bₙ, T D P D† bₙ⟩ = wigner ρ α in every Hilbert basis.
+    - source: >-
+        Caption of Figure 3 of arXiv:2512.14831v3: beam-splitter states are always Wigner positive;
+        here for two Fock-bounded pure inputs
+      lean: "F17.MainMore.beamSplitterStatesWignerPositive"
+      module: "F17.MainMore"
+      status: "proved"
+      note: >-
+        The proof follows Section 3.1: the Wigner function of σ is the absolute square of a cross
+        Wigner function (F17.wigner_beamSplitterState).
+    - source: >-
+        Caption of Figure 3: beam-splitter states are always Wigner positive; here for all unit
+        vectors of ℓ²(ℕ)
+      lean: "F17.MainMore.beamSplitterStatesWignerPositiveL2"
+      module: "F17.MainMore"
+      status: "proved"
+      note: >-
+        With beamSplitterStateL2, which agrees with beamSplitterState on finitely supported inputs.
+    - source: >-
+        Definition "Beam-splitter state" (Section 2.2) and caption of Figure 3: Tr₂[U ρ_sep U†] is
+        Wigner positive for separable ρ_sep; here for finite or countable convex combinations of
+        product states
+      lean: "F17.MainMore.separableBeamSplitterStatesWignerPositive"
+      module: "F17.MainMore"
+      status: "proved"
+      note: >-
+        Also that bsOutput of a product of pure states is beamSplitterStateL2.
+    - source: >-
+        The same for every separable state in Werner's sense, the trace-norm closure of the convex
+        combinations of product states
+      lean: "F17.MainMore.separableClosureBeamSplitterStatesWignerPositive"
+      module: "F17.MainMore"
+      status: "proved"
+      note: >-
+        The closure is taken for the truncated trace norm twoModeTraceNorm, which never exceeds the
+        usual trace norm, so it contains Werner's closure (a reading step; see status.gaps). Also
+        that IsSeparable states lie in the closure.
+    - source: >-
+        Section 6 of arXiv:2512.14831v3: the answer is negative when the Fock-bounded condition is
+        removed (two squeezed vacuum states of orthogonal quadratures)
+      lean: "F17.MainMore.squeezedVacuaNotExtreme"
+      module: "F17.MainMore"
+      status: "proved"
+      note: >-
+        For every r ≠ 0, with the closed formula squeezedVacuum for S(r)|0⟩; the inputs are unit
+        vectors with infinitely many nonzero amplitudes.
 
 acknowledgements: >-
   Lean 4 and Mathlib; the Palomar template. The Omega Institute found the family of
   counterexamples and the idea of the proof. Van Herstraeten, Davis, Dias, Prata, Cerf and
-  Chabaud posed the question and gave the definitions. The Open Quantum Problems catalogue of
+  Chabaud posed the question, gave the definitions and made the claims proved in version 2. The Open Quantum Problems catalogue of
   Jean-Philippe Bruneton and contributors recorded the question and the claim as entry F17.

@@ -24,7 +24,9 @@ The proof is in `F17/Output.lean` (the state after the beam splitter), `F17/Wign
 functions and positivity on the Fock levels involved) and `F17/Perturbation.lean` (the two states
 around `σ`). `F17/Checks.lean` is not needed for the proof: it shows that the displacement
 operator, the beam splitter, the Wigner function and the extreme points of the statement are those
-of the source.
+of the source. Version 2 of this package (`F17/MainMore.lean`) proves this more directly: the
+closed formulas are the operator exponentials, `wigner` is the trace `(2/π) Tr[ρ Π(α)]` for every
+state, and the matrices with `IsState` are the density operators.
 -/
 
 @[expose] public noncomputable section
