@@ -7,15 +7,22 @@
 only `propext`, `Classical.choice` and `Quot.sound` for the two compared theorems and for fourteen
 others ([output/audit.txt](output/audit.txt)).
 
-Two checks have not yet been run at Lean 4.37.1: the kernel replay with `leanchecker`
-([lean/build.sh](lean/build.sh) runs it) and `lake comparator` (the Palomar preflight runs it).
-Before the port, at Lean 4.33.0, a separate AI audit agent replayed all 11 modules with
+On 24 December 2026 a clean-room build of all 13 modules with warnings as errors (Challenge.lean
+allowed only its two `sorry` warnings) and a kernel replay of all 13 with `leanchecker` 4.37.1
+passed ([output/replay.txt](output/replay.txt)).
+`lake comparator` has not been run locally; Palomar's mechanical verification runs it. Before the
+port, at Lean 4.33.0, a separate AI audit agent had also replayed all 11 modules with
 `leanchecker`, and they passed.
 
 The answer is not new. The counterexample and the idea of the proof are due to The Omega Institute
 (2026). Their pull request also reports a Lean proof, which leaves two reading steps unformalized.
-This package proves the claim from the definitions of the source paper, and with those definitions
-the two steps do not arise. No human expert has reviewed the statement or the proof.
+This package proves the claim for Fock-basis matrix versions of the source paper's definitions,
+with the paper's beam-splitter convention and the full set `D₊` of states of any Fock support, so
+those two steps do not arise. That these matrices are the paper's operators (density operators,
+and the operator exponentials for `D(α)` and `U`) is standard but not formalized; see
+[Modelling choices and caveats](#modelling-choices-and-caveats). Anthropic's Claude (Claude Code
+agents) wrote the statement, the proofs and these documents under the direction of Brett Kuprel;
+see [AI use](#ai-use). No human expert has reviewed the statement or the proof.
 
 ## The question
 
@@ -35,11 +42,36 @@ Here are the terms:
   `U = exp(π/4 (a†b - ab†))` is the balanced beam splitter. It is the state of the first output
   mode.
 
-The paper finds that `σ(m, n)` is extreme when both inputs are Fock states. It also notes that
-without the Fock-bounded hypothesis the answer is negative (two squeezed vacua of orthogonal
-quadratures). The question is entry F17 of the
-[Open Quantum Problems](https://openquantumproblems.com/p/F17) catalogue, which lists the claim of
-The Omega Institute as a claimed solution.
+The paper proves that `σ(m, n)` is extreme when both inputs are Fock states (its Theorem 4). It
+also notes that without the Fock-bounded hypothesis the answer is negative (two squeezed vacua of
+orthogonal quadratures). The question is entry F17 of the
+[Open Quantum Problems](https://openquantumproblems.com/p/F17) catalogue ("Open Problems in
+Quantum Mechanics for AI Agents"), which lists the claim of The Omega Institute as a claimed
+solution.
+
+### Why the question matters
+
+Negativity of the Wigner function is a necessary resource for quantum computational advantage
+with continuous variables, and `D₊` is the set of states without it (source, Section 1). By
+Hudson's theorem (R. L. Hudson, Rep. Math. Phys. 6, 249 (1974)) the pure states in `D₊` are
+exactly the Gaussian states, but no comparable description of the mixed states in `D₊` is known
+(A. Mandilara, E. Karpov and N. J. Cerf, "Extending Hudson's theorem to mixed quantum states",
+Phys. Rev. A 79, 062302 (2009)). A companion paper by the same six authors ("Characterising the
+sets of quantum states with non-negative Wigner function", arXiv:2512.14820) proves that `D₊` is
+the trace-norm closed convex hull of its extreme points, so describing `D₊` comes down to
+describing its extreme points.
+
+Beam-splitter states, studied earlier by Van Herstraeten and Cerf ("Quantum Wigner entropy",
+Phys. Rev. A 104, 042211 (2021)), always lie in `D₊` (this package proves it only for the family;
+see caveat 6). Besides Theorem 4, the source paper shows that in low Fock dimension the
+trajectories of beam-splitter states under its Vertigo map give every extreme point. It then asks
+whether every Fock-bounded beam-splitter state is extreme. The family of The Omega Institute shows
+that it is not, already for inputs supported on `|0⟩` and `|2⟩`. Which Fock-bounded pairs give
+extreme points remains open.
+
+The intended readers are researchers in continuous-variable quantum information and quantum
+optics who study Wigner negativity and non-Gaussianity, and mathematical physicists working on
+positivity in phase space.
 
 ## The result
 
@@ -77,7 +109,7 @@ Outside the comparison, [lean/F17/Main.lean](lean/F17/Main.lean) also proves two
 * **`beamSplitterExtremality_false_midpoints`.** The negative answer with the paper's own
   definition of extreme points, by midpoints, without using convexity.
 
-## The definitions, compared with the catalogue entry
+## The definitions, compared with the source paper
 
 Operators on the Fock space `ℓ²(ℕ)` are given by their matrix elements `ρ m n = ⟨m|ρ|n⟩`. On `ℂ`,
 `0 ≤ z` means that `z` is real and nonnegative.
@@ -94,8 +126,9 @@ Operators on the Fock space `ℓ²(ℕ)` are given by their matrix elements `ρ 
 * **Wigner function.**
   * `wigner ρ α = 2 / π * ∑' m, ∑' n, ρ m n * (displacement (2 * α) n m * (-1) ^ m)` is the
     Fock series of `(2/π) Tr[ρ Π(α)]`, using `Π(α) = D(2α) (-1)^{a†a}`.
-  * `IsState.hasSum_wigner` proves that the series converges absolutely for every state, so no
-    default value of `tsum` enters.
+  * `IsState.summable_wigner_inner` and `IsState.summable_wigner_outer` prove that the inner and
+    outer series converge absolutely for every state, and `IsState.hasSum_wigner` that
+    `wigner ρ α` is their sum, so no default value of `tsum` enters.
   * `wigner_ketBra_eq_source` proves that on `|m⟩⟨n|` it is the paper's Laguerre formula
     (Appendix A).
 * **`D₊`.** `WignerPositive = {ρ | IsState ρ ∧ ∀ α, 0 ≤ wigner ρ α}`. It contains `|0⟩⟨0|` but
@@ -126,7 +159,7 @@ Operators on the Fock space `ℓ²(ℕ)` are given by their matrix elements `ρ 
 
 ## Modelling choices and caveats
 
-These points come from the statement review and from the audit:
+These points come from the statement review, the audit and later AI reviews of this package:
 
 1. **States.** States are infinite matrices in the Fock basis. That they are exactly the density
    operators is standard but not formalized.
@@ -134,8 +167,8 @@ These points come from the statement review and from the audit:
    vacuum elements and ladder relations, which are proved.
    * That the operator exponentials satisfy these relations is textbook material and is not
      formalized.
-   * The audit checked the closed formulas numerically against truncated matrix exponentials,
-     to about 1e-15.
+   * An AI audit agent reported agreement of the closed formulas with truncated matrix
+     exponentials to about 1e-15; its script is not part of this repository.
 3. **Wigner function.** The Wigner function is the Fock-basis series of
    `(2/π) Tr[ρ D(α) (-1)^{a†a} D(α)†]`.
    * Its convergence and the agreement with the paper's formula on `|m⟩⟨n|` are proved.
@@ -143,8 +176,18 @@ These points come from the statement review and from the audit:
 4. **Extreme points.** The Mathlib definition and the paper's agree on `D₊`, and this is proved.
 5. **Beam-splitter convention.** The convention is the paper's.
    * For this family the opposite sign, keeping the other output mode, or exchanging the inputs
-     gives the same state. This was checked numerically at three values of `a`; it is not
-     formalized.
+     gives the same state, by an elementary argument that is not formalized. Write
+     `G = a†b - ab†`, `P_b = (-1)^{b†b}` and `SWAP` for the exchange of the two modes. Then
+     `exp(-π/4 G) = P_b exp(π/4 G) P_b = SWAP exp(π/4 G) SWAP`.
+     * `P_b` fixes both inputs, which have even Fock support, and does not change the partial
+       trace over the second mode. So the opposite sign gives the same state.
+     * Keeping the second output mode of `U` instead of the first amounts to keeping the first
+       output mode of `SWAP U SWAP`, the opposite sign, with the inputs exchanged.
+     * The inputs are exchanged by the rotation `e^{iπ(a†a + b†b)/2}`, which commutes with `U`.
+       It multiplies `σ m n` by `e^{iπ(m-n)/2}`, which fixes `σ`, whose only off-diagonal entries
+       are between the levels 0 and 4.
+     * The statement was also checked numerically at three values of `a`, with a script that is
+       not part of this repository.
    * The pull request instead uses its repository's beam splitter, which differs by a parity on
      the second mode, and leaves the correspondence unformalized. Here no correspondence is
      needed.
@@ -156,12 +199,20 @@ These points come from the statement review and from the audit:
    unformalized. Here no such step is needed.
 8. **The perturbation size.** The proof uses `ε = a⁶/(100(1+a²)²)`, which the statement reviewer
    proposed. This affects only the proof, not the statement.
-   * The original plan had the bounds `ε ≤ T²/16` and `2ε ≤ a²/4`, with `T = 1 + a²`.
+   * This project's original proof plan (not the pull request) had the bounds `ε ≤ T²/16` and
+     `2ε ≤ a²/4`, with `T = 1 + a²`.
    * These bounds keep the Wigner functions nonnegative, but not the positivity of the `{0, 4}`
      block of the states when `a` is small: `ε` has to shrink like `a⁶`. For example,
      `ε = a⁴/1000` fails at `a = 1/20`.
 9. **Scope.** The result settles the yes/no question. It does not say which Fock-bounded pairs give
    extreme states, which remains open. The paper's remark on squeezed vacua is not formalized.
+10. **What the result depends on.** The proof exhibits `σ` as the midpoint of two distinct states
+    of `D₊` (`familyMidpoint`), and `σ` and both states are matrices on the levels 0 to 4. On
+    matrices of finite support, `IsState` is ordinary positive semidefiniteness with trace 1, and
+    `wigner` is the paper's expansion in its Laguerre formulas (`wigner_eq_sum_ketBra`,
+    `wigner_ketBra_eq_source`). So the conclusion carries over to the paper's own `D₊` without
+    caveats 1 and 3. The only unformalized identification it uses is that of the closed
+    beam-splitter formula with `exp(π/4 (a†b - ab†))` (caveat 2), which determines `σ`.
 
 ## How the proof goes
 
@@ -255,9 +306,11 @@ These commands do the following:
 * `lake comparator`, configured by [lean/comparator.json](lean/comparator.json), checks that the
   two theorems of Challenge.lean are proved in Solution.lean, with the same statements and the
   same definitions, using only `propext`, `Classical.choice` and `Quot.sound`.
-* Palomar runs the same check, adding the independent kernels bundled with the toolchain.
+* Palomar runs the same Comparator check and requires every exported proof to pass Lean's kernel
+  and con-ron, an independent second kernel; NanoDa replays it as an advisory check.
 
-The authors have not run these three commands at Lean 4.37.1.
+These three Lake commands have not been run locally at Lean 4.37.1. The checks recorded below were
+run instead, without Lake.
 
 Without Lake, [lean/build.sh](lean/build.sh) uses plain `lean` against a prebuilt Mathlib v4.37.1:
 
@@ -271,13 +324,19 @@ Without Lake, [lean/build.sh](lean/build.sh) uses plain `lean` against a prebuil
 Set `LEAN` to a Lean 4.37.1 binary and `PKG` to a directory of lake packages built at the
 manifest's revisions. The default paths are those of the author's machine.
 
-[output/audit.txt](output/audit.txt) records the checks run so far at Lean 4.37.1:
+Two records in `output/` give the checks run at Lean 4.37.1:
 
-* the compilation of every module with warnings as errors;
-* the axiom report.
+* [output/audit.txt](output/audit.txt), the first run after the port: the compilation of every
+  module with warnings as errors, and the axioms of the two compared theorems and of fourteen
+  others.
+* [output/replay.txt](output/replay.txt), a later clean-room run on 24 December 2026, on a fresh
+  copy of the 13 Lean files of this repository (their SHA-256 hashes are listed there): a scan for
+  forbidden constructs, the compilation of every module with warnings as errors (Challenge.lean
+  with only its two `sorry` warnings), the axioms of the two compared theorems, and the kernel
+  replay of all 13 modules with `leanchecker` 4.37.1. Every step passed.
 
-Wrapper scripts produced it, calling the same Lean binary with the same flags as build.sh; it is
-not the output of build.sh. It contains no `leanchecker` replay and no Comparator run.
+Wrapper scripts produced both records, calling the same Lean 4.37.1 binary with the same flags as
+build.sh; they are not the output of build.sh. Neither contains a Comparator run.
 
 ## Credits
 
@@ -285,21 +344,35 @@ not the output of build.sh. It contains no `leanchecker` replay and no Comparato
   are due to The Omega Institute. They come from the trureturing repository, pull request #14609,
   "Refute finite-Fock beam-splitter extremality with a positive-parameter family". It was merged on
   9 October 2026 and preregistered in issue #14447. Its Lean file was not used here.
+  * According to the pull request's provenance section, the candidate family and the witness came
+    from a codex-cli search agent, and the Lean proof from codex-cli agents, under a Claude Code
+    orchestrator running Claude Opus 5.5. The trureturing repository collects automated
+    resolutions of arXiv conjectures.
+  * This package was also written by Claude agents, so it is not an independent human check of
+    the claim.
 * **The question and the definitions.** They come from Van Herstraeten, Davis, Dias, Prata, Cerf
-  and Chabaud, "Extreme non-negative Wigner functions", arXiv:2512.14831v3, Section 6.
+  and Chabaud, "Extreme non-negative Wigner functions", arXiv:2512.14831v3: the question from
+  Section 6, the definitions from Section 2 (Wigner function, beam-splitter state, extreme point)
+  and Appendix A (the Laguerre formula).
 * **The perturbation size.** The Lean proof uses its own `ε = a⁶/(100(1+a²)²)`. This project's AI
-  statement reviewer proposed it, because the bounds of the original plan fail for small `a`.
-* **The catalogue.** The question and the claim were found in entry F17 of Open Problems in
-  Quantum Mechanics for AI Agents (Jean-Philippe Bruneton and contributors).
+  statement reviewer proposed it, because the bounds of this project's original proof plan fail
+  for small `a`. The pull request uses its own perturbation size, which also shrinks like `a⁶` in
+  this normalization.
+* **The catalogue.** The question and the claim were found in entry F17 of the Open Quantum
+  Problems catalogue (openquantumproblems.com, "Open Problems in Quantum Mechanics for AI Agents";
+  Jean-Philippe Bruneton and contributors).
 
 ## AI use
 
-Brett Kuprel directed the project. Anthropic's Claude, through Claude Code (models
-claude-opus-5-6 and claude-opus-5-5), wrote the following:
+Brett Kuprel directed the project; he is its human author and its responsible maintainer.
+Anthropic's Claude, through Claude Code (models claude-opus-5-6 and claude-opus-5-5), wrote the
+following:
 
 * the Lean statement, before the proof;
 * the proof and the checks of the definitions;
-* this README, `lean/build.sh` and the metadata.
+* Challenge.lean and Solution.lean;
+* this README, `lean/build.sh`, the metadata, the preflight workflow and the records in
+  `output/`.
 
 Separate Claude agents reviewed the statement before the proof and audited the finished package at
 Lean 4.33.0. No human expert has reviewed the statement or the proof.

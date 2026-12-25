@@ -1,0 +1,63 @@
+# Clean-room check of this repository at Lean 4.37.1 with Mathlib v4.37.1 (commit 58f6e1ab), 2026-12-24.
+# This is NOT an output of lean/build.sh. Wrapper scripts copied the 13 Lean files of lean/ (the 11
+# modules of lean/F17/, Challenge.lean and Solution.lean) into a new directory and then:
+#   1. scanned them for forbidden constructs (sorry, admit, native_decide, axiom, opaque, extern,
+#      implemented_by, unsafe, macros and similar); Challenge.lean is expected to contain sorry,
+#      and nothing was found elsewhere;
+#   2. compiled every module with the Lean 4.37.1 binary and the flags of build.sh
+#      (-j1 -DautoImplicit=false, and -DwarningAsError=true for every module but Challenge;
+#      Challenge.lean was allowed no warning other than its two "declaration uses `sorry`"),
+#      against prebuilt Mathlib packages at the revisions of lean/lake-manifest.json;
+#   3. printed the axioms of the two compared theorems from a file that imports Solution;
+#   4. replayed every one of the 13 modules in the kernel with leanchecker 4.37.1.
+# lake comparator was NOT run for this record; Palomar's mechanical verification runs it.
+# SHA-256 of the 13 files checked (identical to the files of this commit):
+#   c3acb326bc7dd89d0ea0c16223cc20622d34877367856548434f6a10fc75d61f  Challenge.lean
+#   b7daa16f2b4ff9b754f9f9007839734aa58759449e58067eebba67b9813232cb  Solution.lean
+#   346c610099e5a202c27f0ef35652e129a9613782acdff4003ed62e6b866f1847  F17/CheckBeamSplitter.lean
+#   4c1b7d1579efff490973df296ed5b84cce22cdcbb3f9e8ae724c27a2c8cec886  F17/CheckColumns.lean
+#   48b7e489a3b456065bf2f1f3fc465c82c9aeaee47da773ca9ebe18397ee28b5a  F17/CheckConvex.lean
+#   12f79efb99064a075a65781caf11112206b8d55261447bb72f5d7037312e60cf  F17/CheckDisplacement.lean
+#   88deccb9dc192b9e41ae37228a9d725768e3f91355d271d08a04e205519f8588  F17/Checks.lean
+#   bb182c6c423f64e40bd1bf77f26c393b002b70476893c26dd4d8b7e87578aa6e  F17/CheckWigner.lean
+#   4e07a2484f9f33dfc97b7b7c18ea1d37e8c155086ae37351751ab0aa370d68f9  F17/Defs.lean
+#   f261f849f0fe2c461fbad92095c15aae8b67f8f760cc4e10228a25078eca86c4  F17/Main.lean
+#   b6211a01eab424592fd24a8f744bcd284c5d6e78457d340e217122bcc1207623  F17/Output.lean
+#   70aaefa6282dc84e5152c6eace01882ede91cc22beb93ad94fa19c4c6878e97f  F17/Perturbation.lean
+#   12103136ce6148a01dba12f7249b3ff7e194990a2dc132e93e3abf05326543bf  F17/Wigner.lean
+# The report follows verbatim; "lane" is the scratch directory of the run.
+
+== forbidden constructs (Challenge.lean is expected to contain sorry)
+== strict build of 13 modules, 2026 lines
+ok   Challenge (5 s)
+ok   F17/Defs (7 s)
+ok   F17/CheckBeamSplitter (9 s)
+ok   F17/CheckDisplacement (10 s)
+ok   F17/CheckColumns (9 s)
+ok   F17/Output (21 s)
+ok   F17/CheckConvex (12 s)
+ok   F17/Wigner (12 s)
+ok   F17/CheckWigner (11 s)
+ok   F17/Checks (6 s)
+ok   F17/Perturbation (20 s)
+ok   F17/Main (7 s)
+ok   Solution (5 s)
+== axioms (through Solution)
+'F17.familyNotExtreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.beamSplitterExtremality_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+== kernel replay (leanchecker 4.37.1)
+replayed F17.CheckConvex (16 s)
+replayed F17.CheckColumns (17 s)
+replayed F17.CheckBeamSplitter (18 s)
+replayed F17.CheckDisplacement (14 s)
+replayed F17.CheckWigner (14 s)
+replayed F17.Checks (15 s)
+replayed F17.Defs (12 s)
+replayed F17.Main (12 s)
+replayed F17.Output (13 s)
+replayed F17.Wigner (13 s)
+replayed Challenge (12 s)
+replayed F17.Perturbation (15 s)
+replayed Solution (12 s)
+lane: /dev/shm/brett-oqm/lanes/F17-fresh437.152917.2367262
+PASS
